@@ -16,3 +16,31 @@ export const userCreate = async (newEntry) => {
     };
   }
 };
+
+export const findUserByEmail = async (email) => {
+    try {
+        const user = await userModel.findOne({ email }).select("+password");
+        if (!user) {
+            return {
+                success: false,
+                error: {
+                    statusCode: 400,
+                    msg: "Invalid email."
+                }
+            }
+        }
+        return {
+            success: true,
+            res: user
+        }
+
+    } catch (err) {
+        return { 
+            success: false,
+            error: {
+                statusCode: 400,
+                msg: err
+            }
+        }
+    }
+}

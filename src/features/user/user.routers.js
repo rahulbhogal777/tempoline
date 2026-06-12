@@ -7,3 +7,4 @@ const userController = new UserController();
 
 
 userRouter.post('/create', userController.signIn);
+userRouter.get('/login', userController.logIn);
