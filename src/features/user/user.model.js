@@ -11,7 +11,10 @@ const userSchema = mongoose.Schema({
     type: String,
     required: [true, "Email is required"],
     unique: true,
-    match: [/^([a-zA-Z0-9._%-]+@[a-zA-Zo-9.-]+\.[a-zA-Z]{2,})$/],
+    match: [
+      /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/,
+      "Please enter a valid email",
+    ],
   },
   password: {
     type: String,
@@ -24,15 +27,12 @@ const userSchema = mongoose.Schema({
   },
 });
 
-userSchema.pre('save', async function (next) {
+userSchema.pre("save", async function (next) {
   this.password = await bcrypt.hash(this.password, 12);
-  next();
-})
+});
 
 userSchema.methods.comparePassword = async function (password) {
-  return await bcrypt.compare(password, this.password)
-}
-
-
+  return await bcrypt.compare(password, this.password);
+};
 
 export const userModel = mongoose.model("User", userSchema);

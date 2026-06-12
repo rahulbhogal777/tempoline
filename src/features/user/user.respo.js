@@ -1,13 +1,18 @@
+import { ApplicationError } from "../../errorHanding/error.handling.js";
 import { userModel } from "./user.model.js";
 
+export const userCreate = async (newEntry) => {
+  try {
+    const newUser = await userModel.create(newEntry);
 
-
-export const userCreate = async(newEntry) => {
-    try {
-
-        const newUser = await userModel.create(newEntry);
-        
-    } catch (err) {
-        console.log(err);
-    }
-}
+    return {
+      success: true,
+      res: newUser,
+    };
+  } catch (err) {
+    return {
+      success: false,
+      error: { statusCode: 400, msg: err },
+    };
+  }
+};
